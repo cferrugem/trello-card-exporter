@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Trello Card Exporter",
+  "version": "1.0.0",
+  "description": "Export Trello cards, comments, and checklists to TXT and CSV files directly from your browser.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://trello.com/b/*"],
+      "js": ["jszip.min.js", "content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

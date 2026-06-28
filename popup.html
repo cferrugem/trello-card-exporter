@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trello Card Exporter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+          <rect x="7" y="7" width="4" height="9" rx="1" fill="currentColor"/>
+          <rect x="13" y="7" width="4" height="5" rx="1" fill="currentColor"/>
+        </svg>
+        <h1>Trello Exporter</h1>
+      </div>
+      <span class="version">v1.0.0</span>
+    </header>
+
+    <!-- Content Area -->
+    <main class="app-content">
+      
+      <!-- View 1: Not on Trello Board Page -->
+      <div id="view-not-trello" class="view hidden">
+        <div class="alert-box">
+          <div class="alert-icon">⚠️</div>
+          <h3>Board Not Detected</h3>
+          <p>This extension only works on Trello board pages (trello.com/b/...).</p>
+        </div>
+        <button id="btn-open-trello" class="btn btn-primary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          Go to Trello
+        </button>
+      </div>
+
+      <!-- View 2: Board Export Dashboard -->
+      <div id="view-board-export" class="view">
+        <div class="board-info-card">
+          <span class="label">Active Board</span>
+          <h2 id="board-name" class="board-title">Loading board...</h2>
+        </div>
+
+        <!-- Form Options -->
+        <div class="options-container">
+          <h3>Export Settings</h3>
+          
+          <label class="toggle-control">
+            <span class="toggle-label">
+              <strong>Include Checklists</strong>
+              <small>Export checklist items for each card</small>
+            </span>
+            <input type="checkbox" id="chk-checklists" checked>
+            <span class="control-indicator"></span>
+          </label>
+
+          <label class="toggle-control">
+            <span class="toggle-label">
+              <strong>Include Archived</strong>
+              <small>Export cards that are currently archived</small>
+            </span>
+            <input type="checkbox" id="chk-archived">
+            <span class="control-indicator"></span>
+          </label>
+
+          <label class="toggle-control">
+            <span class="toggle-label">
+              <strong>Download Images</strong>
+              <small>Download image attachments and compress into a ZIP</small>
+            </span>
+            <input type="checkbox" id="chk-images">
+            <span class="control-indicator"></span>
+          </label>
+        </div>
+
+        <!-- Progress and Status Section -->
+        <div id="progress-section" class="progress-section hidden">
+          <div class="progress-info">
+            <span id="progress-status">Loading data...</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-bar-container">
+            <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+          </div>
+          <div class="stats-counter">
+            <div class="stat-item">
+              <span class="stat-val" id="stat-cards">0</span>
+              <span class="stat-lbl">Cards</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="stat-comments">0</span>
+              <span class="stat-lbl">Comments</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions-area">
+          <button id="btn-export" class="btn btn-primary btn-block">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export Board (TXT + CSV)
+          </button>
+        </div>
+
+        <!-- Completion Message -->
+        <div id="completion-box" class="completion-box hidden">
+          <div class="success-indicator">
+            <div class="success-icon">✓</div>
+            <div>
+              <h4>Export Completed!</h4>
+              <p>Your files have been successfully downloaded.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+    
+    <footer class="app-footer">
+      <span>Trello Card Exporter Pro</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
